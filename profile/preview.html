@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>cjdreamy · animated profile cards</title>
+  <style>
+    :root { color-scheme: light; font-family: Inter, ui-sans-serif, system-ui, sans-serif; background: #f0e9e4; color: #281819; }
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 34px 18px 70px; }
+    header { max-width: 1280px; margin: 0 auto 24px; display: flex; justify-content: space-between; align-items: end; gap: 20px; }
+    h1 { margin: 0; font-size: clamp(24px, 4vw, 40px); letter-spacing: -.05em; }
+    header p { margin: 7px 0 0; color: #735d5a; }
+    button { border: 1px solid #d5c1bb; border-radius: 999px; padding: 10px 15px; background: white; color: #241719; font-weight: 700; cursor: pointer; }
+    main { max-width: 1280px; margin: auto; display: grid; gap: 14px; }
+    img { display: block; width: 100%; height: auto; }
+    .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .projects { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+    .links { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; justify-content: center; }
+    a { color: inherit; text-decoration: none; }
+    body.dark { background: #0d0708; color: #fbf3ec; }
+    body.dark header p { color: #b49b96; }
+    body.dark button { background: #241719; border-color: #543c3c; color: #fbf3ec; }
+    @media (max-width: 760px) { body { padding: 18px 10px 40px; } header { align-items: start; flex-direction: column; } .pair, .projects { grid-template-columns: 1fr; } .links { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  </style>
+</head>
+<body>
+  <header>
+    <div><h1>Pixel profile preview</h1><p>README-width render · click to compare light and dark palettes</p></div>
+    <button id="theme" type="button" aria-pressed="false">Switch to dark</button>
+  </header>
+  <main>
+    <img src="/profile/cards/header-light.svg" alt="Header card, light palette">
+    <img src="/profile/cards/about-light.svg" alt="Git commit timeline, light palette">
+    <img src="/profile/cards/stack-light.svg" alt="Stack tiles, light palette">
+    <section class="pair"><img src="/profile/cards/stats-light.svg" alt="GitHub statistics, light palette"><img src="/profile/cards/languages-light.svg" alt="Language grid, light palette"></section>
+    <img src="/profile/cards/streak-light.svg" alt="Contribution year and streak, light palette">
+    <img src="/profile/cards/projects-title-light.svg" alt="Projects heading, light palette">
+    <section class="projects">
+      <img src="/profile/cards/project-1-light.svg" alt="Project one card, light palette">
+      <img src="/profile/cards/project-2-light.svg" alt="Project two card, light palette">
+      <img src="/profile/cards/project-3-light.svg" alt="Project three card, light palette">
+      <img src="/profile/cards/project-4-light.svg" alt="Project four card, light palette">
+    </section>
+    <section class="links">
+      <img src="/profile/cards/link-instagram-light.svg" alt="Instagram link card, light palette">
+      <img src="/profile/cards/link-github-light.svg" alt="GitHub link card, light palette">
+      <img src="/profile/cards/link-linkedin-light.svg" alt="LinkedIn link card, light palette">
+      <img src="/profile/cards/link-email-light.svg" alt="Email link card, light palette">
+    </section>
+    <img src="/profile/cards/footer-light.svg" alt="Git push footer card, light palette">
+  </main>
+  <script>
+    const button = document.querySelector('#theme');
+    let dark = false;
+    button.addEventListener('click', () => {
+      dark = !dark;
+      document.body.classList.toggle('dark', dark);
+      button.textContent = dark ? 'Switch to light' : 'Switch to dark';
+      button.setAttribute('aria-pressed', String(dark));
+      document.querySelectorAll('main img').forEach((image) => { image.src = image.src.replace(/-(light|dark)\.svg$/, `-${dark ? 'dark' : 'light'}.svg`); });
+    });
+  </script>
+</body>
+</html>

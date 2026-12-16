@@ -1,0 +1,57 @@
+{
+	"username": "cjdreamy",
+	"name": "CjDreamy",
+	"role": "Full-stack developer & UI/UX designer crafting digital experiences",
+	"location": "Kenya",
+	"photo": "https://avatars.githubusercontent.com/u/206600446?v=4",
+	"about": [
+		{ "message": "building across web, AI and data visualization", "date": "today" },
+		{ "message": "exploring cybersecurity, AI/ML and smart contracts", "date": "this week" },
+		{ "message": "shipped client websites and REST APIs", "date": "last month" },
+		{ "message": "started with a first website", "date": "2024" }
+	],
+	"stack": [
+		"JavaScript", "TypeScript", "React", "Node.js", "Python", "HTML5", "CSS3", "Vite",
+		"Supabase", "MongoDB", "MySQL", "Firebase", "Git", "GitHub Actions", "Docker", "Figma"
+	],
+	"projects": [
+		{
+			"name": "Ngao Maternal Care",
+			"repo": "NgaoMaternal-Care",
+			"url": "https://github.com/cjdreamy/NgaoMaternal-Care",
+			"description": "A maternal-care platform offering resources, support and practical tools.",
+			"language": "TypeScript",
+			"tags": ["Healthcare", "Supabase", "Web"]
+		},
+		{
+			"name": "M_Kumbusha",
+			"repo": "M_kumbusha",
+			"url": "https://github.com/cjdreamy/M_kumbusha",
+			"description": "A digital reminder and task manager for keeping schedules organized.",
+			"language": "TypeScript",
+			"tags": ["Productivity", "React", "AI"]
+		},
+		{
+			"name": "StudioFX",
+			"repo": "studiofx1",
+			"url": "https://github.com/cjdreamy/studiofx1",
+			"description": "A forex-learning platform with courses, strategies and mentorship.",
+			"language": "HTML",
+			"tags": ["Finance", "Education", "Frontend"]
+		},
+		{
+			"name": "AmaniCare",
+			"repo": "AmaniCare",
+			"url": "https://github.com/cjdreamy/AmaniCare",
+			"description": "A care-giving platform focused on making support easier to access.",
+			"language": "TypeScript",
+			"tags": ["Care", "Community", "TypeScript"]
+		}
+	],
+	"links": [
+		{ "label": "Instagram", "url": "https://instagram.com/cjdreamy", "icon": "instagram" },
+		{ "label": "GitHub", "url": "https://github.com/cjdreamy", "icon": "github" },
+		{ "label": "LinkedIn", "url": "https://www.linkedin.com/in/joseph-constantine-220547359/", "icon": "linkedin" },
+		{ "label": "Email", "url": "", "icon": "email" }
+	]
+}
