@@ -5,6 +5,11 @@
 	"location": "Kenya",
 	"photo": "https://avatars.githubusercontent.com/u/206600446?v=4",
 	"about": [
+		{"message": "started learning arduino and electronics, now building IoT devices", "date": "2019"},
+		{"message": "exploring web development and design, building personal projects", "date": "2020"},
+		{"message": "started freelancing and contributing to open-source projects", "date": "2021"},
+		{"message": "learning AI/ML and data visualization, building personal projects", "date": "2022"},
+		{"message": "building full-stack applications and contributing to open-source projects", "date": "2023"},
 		{ "message": "building across web, AI and data visualization", "date": "today" },
 		{ "message": "exploring cybersecurity, AI/ML and smart contracts", "date": "this week" },
 		{ "message": "shipped client websites and REST APIs", "date": "last month" },
@@ -12,7 +17,7 @@
 	],
 	"stack": [
 		"JavaScript", "TypeScript", "React", "Node.js", "Python", "HTML5", "CSS3", "Vite",
-		"Supabase", "MongoDB", "MySQL", "Firebase", "Git", "GitHub Actions", "Docker", "Figma"
+		"Supabase", "MongoDB", "MySQL", "Firebase", "Git", "GitHub Actions", "Docker", "Figma","kotlin", "java","c++", "C"
 	],
 	"projects": [
 		{
