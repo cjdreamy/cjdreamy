@@ -57,6 +57,6 @@
 		{ "label": "Instagram", "url": "https://instagram.com/cjdreamy", "icon": "instagram" },
 		{ "label": "GitHub", "url": "https://github.com/cjdreamy", "icon": "github" },
 		{ "label": "LinkedIn", "url": "https://www.linkedin.com/in/joseph-constantine-220547359/", "icon": "linkedin" },
-		{ "label": "Email", "url": "", "icon": "email" }
+		{ "label": "Email", "url": "mailto:josephaloyce402@gmail.com", "icon": "email" }
 	]
 }

@@ -90,9 +90,12 @@ async function embeddedFont(characters) {
 
 async function loadPhoto() {
   if (/^https?:\/\//i.test(config.photo)) {
-    const response = await fetch(config.photo);
-    if (!response.ok) throw new Error(`Could not fetch profile photo (${response.status}).`);
-    return Buffer.from(await response.arrayBuffer());
+    try {
+      const response = await fetchWithRetry(config.photo, 2);
+      return Buffer.from(await response.arrayBuffer());
+    } catch {
+      return sharp({ create: { width: 40, height: 40, channels: 3, background: '#F08A80' } }).png().toBuffer();
+    }
   }
   return resolve(ROOT, config.photo);
 }
@@ -259,7 +262,7 @@ function makeStreak(p) {
   const bestStart = Math.max(0, bestEnd - longest + 1);
   const displayCurrent = sampleMode ? 4 : current;
   const displayLongest = sampleMode ? 12 : longest;
-  const displayBestStart = Math.max(0, days.length - displayLongest - 7);
+  const displayBestStart = Math.max(0, bestEnd - longest + 1);
   const displayBestEnd = displayBestStart + displayLongest - 1;
   const content = [text(28, 34, '$ contributions --year', 14, 'var(--muted)')];
   if (sampleMode) content.push(text(1240, 34, 'Sample data', 10, 'var(--muted)', 400, 'text-anchor="end"'));
@@ -335,7 +338,7 @@ const specs = [
   ['stats', 630, 350, makeStats], ['languages', 630, 242, makeLanguages], ['streak', 1280, 292, makeStreak],
   ['projects-title', 1280, 88, (p) => baseSvg(1280, 88, p, text(28, 54, '$ ls -la ./projects', 20, 'var(--text)', 700))],
   ...projectList.map((project, index) => [`project-${index + 1}`, 630, 232, (p) => makeProject(project, index, p)]),
-  ...config.links.map((link) => [`link-${link.icon}`, 300, 88, (p) => makeLinks(link, p)]),
+  ...config.links.map((link, index) => [`link-${index + 1}`, 300, 88, (p) => makeLinks(link, p)]),
   ['footer', 1280, 150, makeFooter]
 ];
 
@@ -370,13 +373,12 @@ projectList.forEach((project, index) => {
   if (index > 0 && index % 2 === 0) lines.push('</tr><tr>');
   lines.push(`<td width="49%"><a href="${esc(project.url)}">${picture(`project-${index + 1}`, `${project.name}: ${project.description} Language ${project.language}. Tags: ${project.tags.join(', ')}`, '100%')}</a></td>`);
 });
-lines.push('</tr></tbody></table>', '', '<p align="center">');
-const availableLinks = config.links;
-availableLinks.forEach((link, index) => {
-  const name = `link-${link.icon}`;
-  const card = picture(name, `${link.label} profile link${link.url ? '' : ' (set URL in profile/config.json)'}`, '100%');
-  lines.push(link.url ? `<a href="${esc(link.url)}" style="display:inline-block;width:23%;margin:0 0.5%">${card}</a>` : `<span style="display:inline-block;width:23%;margin:0 0.5%">${card}</span>`);
+lines.push('</tr></tbody></table>', '', '<table align="center"><tbody><tr>');
+config.links.forEach((link, index) => {
+  const name = `link-${index + 1}`;
+  const card = picture(name, `${link.label} profile link`, '100%');
+  lines.push(`<td width="23%" align="center"><a href="${esc(link.url)}">${card}</a></td>`);
 });
-lines.push('</p>', '', picture('footer', 'A pixel-style git push progress animation ending with Everything up-to-date', 1280), '');
+lines.push('</tr></tbody></table>', '', picture('footer', 'A pixel-style git push progress animation ending with Everything up-to-date', 1280), '');
 await writeFile(resolve(ROOT, 'README.md'), `${lines.join('\n')}\n`);
 console.log(`Rendered ${specs.length * 2} SVG theme variants and README.md${sampleMode ? ' (sample metrics labeled)' : ''}.`);
