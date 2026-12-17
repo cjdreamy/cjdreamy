@@ -57,10 +57,9 @@ const blend = (from, to, amount) => {
   const channel = (shift) => Math.round(((a >> shift) & 255) * (1 - amount) + ((b >> shift) & 255) * amount).toString(16).padStart(2, '0');
   return `#${channel(16)}${channel(8)}${channel(0)}`;
 };
-const iconPath = (slug) => {
-  const key = `si${slug.replace(/(^|[- ])([a-z])/g, (_, _a, b) => b.toUpperCase()).replace(/[^a-zA-Z0-9]/g, '')}`;
-  return simpleIcons[key]?.path ?? '';
-};
+const iconAliases = {JavaScript:'siJavascript',TypeScript:'siTypescript',React:'siReact','Vue.js':'siVuedotjs','Node.js':'siNodedotjs',Express:'siExpress',Python:'siPython',MongoDB:'siMongodb',MySQL:'siMysql',Supabase:'siSupabase',Vite:'siVite',Render:'siRender',Vercel:'siVercel',GCP:'siGooglecloud',Git:'siGit',GitHub:'siGithub','GitHub Actions':'siGithubactions',Docker:'siDocker',Java:'siOpenjdk',kotlin:'siKotlin',Kotlin:'siKotlin','C++':'siCplusplus','c++':'siCplusplus',C:'siC',HTML5:'siHtml5',CSS3:'siCss',Figma:'siFigma',Firebase:'siFirebase','Next.js':'siNextdotjs',Instagram:'siInstagram',LinkedIn:'siLinkedin',email:'siGmail',mail:'siGmail'};
+const iconDetails = (slug) => { const key=iconAliases[slug] ?? `si${slug.replace(/(^|[- ])([a-z])/g,(_, _a,b)=>b.toUpperCase()).replace(/[^a-zA-Z0-9]/g,'')}`; const icon=simpleIcons[key]; return icon?.path ? icon : null; };
+const iconPath = (slug) => iconDetails(slug)?.path ?? '';
 
 await mkdir(cardsDir, { recursive: true });
 async function fetchWithRetry(url, attempts = 3) {
@@ -187,8 +186,11 @@ function makeStack(p) {
   config.stack.slice(0, 16).forEach((label, index) => {
     const col = index % 8, row = Math.floor(index / 8), x = 28 + col * 153, y = 58 + row * 84;
     content.push(roundRect(x, y, 142, 70, 'var(--bg)', 10, 'stroke="var(--border)" stroke-width="1.5"'));
-    const icon = iconPath(label);
-    if (icon) content.push(`<svg x="${x + 14}" y="${y + 14}" width="30" height="30" viewBox="0 0 24 24" fill="var(--text)"><path d="${icon}"/></svg>`);
+    const icon = iconDetails(label);
+    if (icon) {
+      const hex = `#${icon.hex}`.toUpperCase();
+      content.push(`<svg x="${x + 14}" y="${y + 14}" width="30" height="30" viewBox="0 0 24 24"><path fill="${hex}" d="${icon.path}"/></svg>`);
+    }
     else content.push(`<path d="M${x + 14} ${y + 26}h28v18h-28z M${x + 18} ${y + 32}h20 M${x + 18} ${y + 38}h13" fill="none" stroke="var(--text)" stroke-width="2"/>`);
     content.push(text(x + 54, y + 42, label, 13, 'var(--text)', 600));
     content.push(`<rect x="${x}" y="${y}" width="142" height="70" rx="10" fill="none" stroke="${p.squares[3]}" stroke-width="2" opacity="0" style="animation:flip 12s ${index * .14}s infinite;transform-origin:center"/>`);
@@ -197,21 +199,23 @@ function makeStack(p) {
 }
 
 function makeStats(p) {
-  const content = [text(24, 34, '$ gh stats --year', 14, 'var(--muted)')];
+  const content = [text(28, 34, 'GITHUB SNAPSHOT', 13, 'var(--muted)', 700)];
   if (sampleMode) content.push(text(606, 34, 'Sample data', 10, 'var(--muted)', 400, 'text-anchor="end"'));
-  const stats = [['commits', statValues.commits], ['PRs', statValues.pullRequests], ['issues', statValues.issues], ['stars', statValues.stars], ['repos', statValues.repos]];
+  const stats = [['COMMITS', statValues.commits], ['PULL REQUESTS', statValues.pullRequests], ['ISSUES', statValues.issues], ['STARS', statValues.stars], ['REPOSITORIES', statValues.repos]];
   const max = Math.max(...stats.map(([, value]) => Number(value) || 0), 1);
   stats.forEach(([label, value], i) => {
-    const x = 48 + i * 112, towerH = 22 + Math.log1p(Number(value) || 0) / Math.log1p(max) * 88, blocks = Math.max(1, Math.ceil(towerH / 15));
-    content.push(text(x + 24, 79 - towerH, String(value), 18, 'var(--text)', 700, 'text-anchor="middle"'));
-    for (let b = 0; b < blocks; b++) {
-      const blockY = 89 - towerH + b * 16;
-      content.push(roundRect(x + 10, blockY, 28, 15, p.squares[1 + (b % 4)], 4));
-      content.push(animatedRect(x + 10, blockY, p.squares[1 + (b % 4)], i * 8 + b, 28, 4));
+    const x = 35 + i * 116;
+    const towerH = 30 + Math.round(Math.log1p(Number(value) || 0) / Math.log1p(max) * 138);
+    content.push(text(x + 39, 74, String(value), 20, 'var(--text)', 700, 'text-anchor="middle"'));
+    content.push(text(x, 99, label, 9, 'var(--muted)', 700));
+    for (let block = 0; block * 16 < towerH; block++) {
+      const y = 276 - block * 16;
+      const fill = p.squares[Math.min(4, 1 + Math.floor(block / 3))];
+      content.push(roundRect(x, y, 78, 13, fill, 3));
+      content.push(animatedRect(x, y, fill, i * 18 + block, 78, 3));
     }
-    content.push(text(x + 24, 218, label, 12, 'var(--muted)', 400, 'text-anchor="middle"'));
   });
-  return baseSvg(630, 242, p, content.join(''));
+  return baseSvg(630, 350, p, content.join(''));
 }
 
 function makeLanguages(p) {
@@ -302,12 +306,17 @@ function makeProject(project, index, p) {
 }
 
 function makeLinks(link, p) {
-  const content = [roundRect(1, 1, 294, 80, 'var(--bg)', 14, 'stroke="var(--border)" stroke-width="2"')];
-  content.push(miniIcon(link.icon, 24, 29, p.squares[3], 22));
-  content.push(text(58, 48, link.label, 14, 'var(--text)', 600));
-  content.push(text(272, 48, '↗', 15, 'var(--muted)', 700, 'text-anchor="end"'));
-  content.push(`<rect x="8" y="8" width="278" height="66" rx="12" fill="none" stroke="${p.squares[3]}" stroke-width="2" opacity="0" style="animation:pop 12s 0.18s infinite"/>`);
-  return baseSvg(296, 82, p, content.join(''));
+  const icon = iconDetails(link.icon === 'email' ? 'email' : link.label);
+  const content = [roundRect(1, 1, 298, 86, 'var(--bg)', 14, 'stroke="var(--border)" stroke-width="2"')];
+  if (icon) {
+    content.push(`<svg x="30" y="29" width="26" height="26" viewBox="0 0 24 24"><path fill="${p.squares[3]}" d="${icon.path}"/></svg>`);
+  } else {
+    content.push(`<rect x="30" y="31" width="26" height="19" rx="3" fill="none" stroke="${p.squares[3]}" stroke-width="2"/><path d="M31 33l12 9 12-9" fill="none" stroke="${p.squares[3]}" stroke-width="2"/>`);
+  }
+  content.push(text(72, 54, link.label, 14, 'var(--text)', 600));
+  content.push(text(275, 54, '↗', 15, 'var(--muted)', 700, 'text-anchor="end"'));
+  content.push(`<rect x="8" y="8" width="284" height="72" rx="12" fill="none" stroke="${p.squares[3]}" stroke-width="2" opacity="0" style="animation:pop 12s 0.18s infinite"/>`);
+  return baseSvg(300, 88, p, content.join(''));
 }
 
 function makeFooter(p) {
@@ -323,10 +332,10 @@ function makeFooter(p) {
 
 const specs = [
   ['header', 1280, 420, makeHeader], ['about', 1280, 280, makeAbout], ['stack', 1280, 242, makeStack],
-  ['stats', 630, 242, makeStats], ['languages', 630, 242, makeLanguages], ['streak', 1280, 292, makeStreak],
+  ['stats', 630, 350, makeStats], ['languages', 630, 242, makeLanguages], ['streak', 1280, 292, makeStreak],
   ['projects-title', 1280, 88, (p) => baseSvg(1280, 88, p, text(28, 54, '$ ls -la ./projects', 20, 'var(--text)', 700))],
   ...projectList.map((project, index) => [`project-${index + 1}`, 630, 232, (p) => makeProject(project, index, p)]),
-  ...config.links.map((link) => [`link-${link.icon}`, 296, 82, (p) => makeLinks(link, p)]),
+  ...config.links.map((link) => [`link-${link.icon}`, 300, 88, (p) => makeLinks(link, p)]),
   ['footer', 1280, 150, makeFooter]
 ];
 
