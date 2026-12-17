@@ -55,7 +55,7 @@
 </picture></a></td>
 </tr></tbody></table>
 
-<p align="center">
+<!-- <p align="center">
 <a href="https://instagram.com/cjdreamy" style="display:inline-block;width:23%;margin:0 0.5%"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-instagram-dark.svg">
   <img src="profile/cards/link-instagram-light.svg" width="100%" alt="Instagram profile link">
@@ -72,7 +72,14 @@
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-email-dark.svg">
   <img src="profile/cards/link-email-light.svg" width="100%" alt="Email profile link (set URL in profile/config.json)">
 </picture></span>
-</p>
+</p> -->
+
+<div align="center">
+
+<a href="https://instagram.com/cjdreamy"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-1-dark.svg"><img src="profile/cards/link-1-light.svg" width="23%" alt="Instagram link" /></picture></a> <a href="https://github.com/cjdreamy"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-2-dark.svg"><img src="profile/cards/link-2-light.svg" width="23%" alt="GitHub link" /></picture></a> <a href="https://www.linkedin.com/in/joseph-constantine-220547359/"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-3-dark.svg"><img src="profile/cards/link-3-light.svg" width="23%" alt="LinkedIn link" /></picture></a> <a href="mailto:josephaloyce402@gmail.com"><picture><source media="(prefers-color-scheme: dark)" srcset="profile/cards/link-4-dark.svg"><img src="profile/cards/link-4-light.svg" width="23%" alt="Email link" /></picture></a> 
+
+</div>
+
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/footer-dark.svg">
